@@ -1,0 +1,1 @@
+Designed and developed a responsive multi-page web application using HTML, CSS, and JavaScript. Implemented interactive client-side functionality, organized reusable page layouts, and focused on user experience and clean front-end structure.
