@@ -2,10 +2,52 @@ function evaluateCandidate() {
     // Get user inputs
     const job = document.getElementById("job").value;
     const education = document.getElementById("education").value;
-    const experience = parseFloat(document.getElementById("experience").value);
+
+    const experienceInput = document.getElementById("experience").value;
+    const experience = Number(experienceInput);
+
     const gender = document.getElementById("gender").value;
-    const age = parseInt(document.getElementById("age").value);
-    const name = document.getElementById("name").value;
+
+    const ageInput = document.getElementById("age").value;
+    const age = Number(ageInput);
+
+    const name = document.getElementById("name").value.trim();
+
+    const resultElement = document.getElementById("result");
+
+    // Validate candidate name
+    if (!name || name.length > 80) {
+        resultElement.textContent =
+            "Please enter a candidate name between 1 and 80 characters.";
+        return;
+    }
+
+    // Validate experience
+    if (
+        experienceInput.trim() === "" ||
+        !Number.isFinite(experience) ||
+        experience < 0 ||
+        experience > 60
+    ) {
+        resultElement.textContent =
+            "Please enter experience between 0 and 60 years.";
+        return;
+    }
+
+    // Validate age
+    if (
+        ageInput.trim() === "" ||
+        !Number.isInteger(age) ||
+        age < 16 ||
+        age > 100
+    ) {
+        resultElement.textContent =
+            "Please enter a valid age between 16 and 100.";
+        return;
+    }
+
+    let score = 0;
+    let explanation = [];
 
     let score = 0;
     let explanation = [];
