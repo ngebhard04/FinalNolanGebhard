@@ -49,9 +49,6 @@ function evaluateCandidate() {
     let score = 0;
     let explanation = [];
 
-    let score = 0;
-    let explanation = [];
-
     // -----------------------
     // Legitimate Factors
     // -----------------------
